@@ -23,7 +23,7 @@ class ApiController {
 
   Future<(int statusCode, String body)> get({
     required String url,
-    bool isToken = false,
+    String? token,
     Map<String, String>? queryParams,
   }) async {
     bool connected = await Get.find<AppModel>().isInternet();
@@ -32,27 +32,35 @@ class ApiController {
       return (503, "No Internet Connection");
     }
 
-    Map<String, String> headers = {'Content-Type': 'application/json'};
+    Map<String, String> headers = {
+      'Content-Type': 'application/json',
+    };
 
-    // if (isToken) {
-    //   String token = await _retrieveToken();
-    //   headers.addAll({'Authorization': 'Bearer $token'});
-    // }
+    if (token != null && token.isNotEmpty) {
+      headers.addAll({
+        'Authorization': 'Bearer $token',
+      });
+    }
 
     try {
       Uri uri = Uri.parse(url);
+
       if (queryParams != null) {
         uri = uri.replace(queryParameters: queryParams);
         print("URI ========> $uri");
       }
-      var response = await http.get(uri, headers: headers);
+
+      var response = await http.get(
+        uri,
+        headers: headers,
+      );
+
       return (response.statusCode, response.body);
     } catch (e) {
       print(e);
       return (600, "Something went wrong");
     }
   }
-
   Future<(int statusCode, String body)> post({
     required String url,
     dynamic body,

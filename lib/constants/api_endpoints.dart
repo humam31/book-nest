@@ -5,6 +5,7 @@ class ApiEndpoints {
   //Put you endpoint
   static String signUpApi = "$_baseURL/auth/register";
   static String logInApi = "$_baseURL/auth/login";
-  // static String  = "$_baseURL";
+  static String authMe = "$_baseURL/auth/me";
+
 
 }
